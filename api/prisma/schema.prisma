@@ -6,3 +6,18 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// sempre uma linha só, com id 1
+model Organizacao {
+  id        Int    @id @default(1)
+  nome      String
+  descricao String @default("")
+  telefone  String @default("")
+  instagram String @default("")
+  endereco  String @default("")
+}
+
+model Categoria {
+  id   Int    @id @default(autoincrement())
+  nome String @unique
+}
