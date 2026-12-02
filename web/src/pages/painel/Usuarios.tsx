@@ -159,9 +159,14 @@ function Formulario({ usuario, aoSalvar, aoCancelar }: Props) {
           value={valores.perfil}
           onChange={(evento) => mudar("perfil", evento.target.value as Perfil)}
         >
-          <option value="OPERADOR">Operador: inscreve, cancela e faz a chamada</option>
-          <option value="ADMIN">Administrador: também cria atividades e gerencia o sistema</option>
+          <option value="OPERADOR">Operador</option>
+          <option value="ADMIN">Administrador</option>
         </select>
+        <div className="form-text">
+          {valores.perfil === "ADMIN"
+            ? "Faz tudo: cria atividades, vê o relatório e cuida dos usuários."
+            : "Inscreve, cancela inscrição e faz a chamada."}
+        </div>
       </div>
       {editando && (
         <div className="form-check mb-3">
