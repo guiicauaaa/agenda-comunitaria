@@ -59,12 +59,46 @@
   font-size: 1rem;
 }
 
-/* altura mínima de toque no celular */
+/* altura mínima de toque no celular, igual em botões, links com cara de botão e campos */
 .btn,
+.form-control,
+.form-select,
 .list-group-item-action {
   min-height: 44px;
 }
 
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+textarea.form-control {
+  min-height: 6rem;
+}
+
 .btn-sm {
   min-height: 36px;
+}
+
+/* a descrição da atividade é texto puro: as quebras de linha digitadas aparecem na página */
+.descricao {
+  white-space: pre-line;
+}
+
+.cartao-atividade:hover,
+.cartao-atividade:focus-visible {
+  border-color: var(--verde);
+}
+
+/* na chamada o botão ocupa a largura toda no celular, para acertar o toque com o polegar */
+.botao-de-presenca {
+  min-width: 11rem;
+}
+
+/* botão ao lado de campos com rótulo: desce a altura do rótulo para alinhar com eles */
+@media (min-width: 768px) {
+  .alinhado-ao-campo {
+    padding-top: 2rem;
+  }
 }
