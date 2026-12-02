@@ -105,6 +105,21 @@ describe("RelatorioService", () => {
     expect(relatorio.totais.concluintes).toBe(2);
   });
 
+  it("inclui a oficina que começou antes do período e ainda tem encontro nele", async () => {
+    await criarOficina(repos, {
+      titulo: "Oficina em andamento",
+      encontros: [
+        { inicio: daqui(-24 * 10), fim: daqui(-24 * 10 + 2) },
+        { inicio: daqui(24 * 5), fim: daqui(24 * 5 + 2) },
+      ],
+    });
+
+    const relatorio = await service.participacao(daqui(0), daqui(24 * 30));
+
+    expect(relatorio.atividades.map((linha) => linha.titulo)).toEqual(["Oficina em andamento"]);
+    expect(relatorio.atividades[0].encontrosRealizados).toBe(1);
+  });
+
   it("deixa de fora rascunho e atividade que começa fora do período", async () => {
     const rascunho = await criarOficina(repos, { titulo: "Rascunho" });
     await repos.atividades.mudarStatus(rascunho.id, "RASCUNHO");

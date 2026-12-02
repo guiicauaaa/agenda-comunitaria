@@ -51,7 +51,7 @@ export class PrismaAtividadeRepository implements IAtividadeRepository {
 
   async listarDoPeriodo(de: Date, ate: Date): Promise<Atividade[]> {
     const linhas = await this.db.atividade.findMany({
-      where: { inicio: { gte: de, lte: ate }, status: { not: "RASCUNHO" } },
+      where: { inicio: { lte: ate }, fim: { gte: de }, status: { not: "RASCUNHO" } },
       include: incluir,
       orderBy: [{ inicio: "asc" }, { id: "asc" }],
     });

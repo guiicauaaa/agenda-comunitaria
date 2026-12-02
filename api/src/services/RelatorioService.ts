@@ -13,7 +13,7 @@ export class RelatorioService {
     private readonly agora: () => Date = () => new Date(),
   ) {}
 
-  // participação nas atividades que começam no período. rascunho não entra
+  // participação nas atividades que acontecem no período. rascunho não entra
   async participacao(de: Date, ate: Date): Promise<RelatorioParticipacao> {
     const atividades = await this.atividades.listarDoPeriodo(de, ate);
     const ids = atividades.map(({ id }) => id);
