@@ -148,12 +148,15 @@ function Formulario({ atividade, categorias }: Props) {
           disabled={atividade !== null}
           onChange={(evento) => mudarTipo(evento.target.value as TipoAtividade)}
         >
-          <option value="OFICINA">
-            Oficina: turma com vagas, lista de espera e vários encontros
-          </option>
-          <option value="EVENTO">Evento: entrada livre, um dia só</option>
+          <option value="OFICINA">Oficina</option>
+          <option value="EVENTO">Evento</option>
         </select>
-        {atividade && <div className="form-text">O tipo não muda depois de criada.</div>}
+        <div className="form-text">
+          {oficina
+            ? "Turma com vagas, lista de espera e um ou mais encontros."
+            : "Entrada livre, num dia só."}
+          {atividade && " O tipo não muda depois de criada."}
+        </div>
       </div>
 
       <Campo
