@@ -66,6 +66,8 @@ Sem esse passo o navegador bloqueia as chamadas do site, porque a API só aceita
 
 As variáveis `ADMIN_*` continuam na Render, porque o seed confere a cada subida se o administrador existe. Depois da troca, a senha provisória não entra mais.
 
+Se o único administrador perder a senha, troque na Render o `ADMIN_EMAIL` por outro e-mail e a `ADMIN_SENHA` por uma senha provisória nova. Na subida seguinte o seed cria esse segundo administrador, que entra e dá uma senha nova ao primeiro.
+
 ### 6. Backup
 
 Cadastre os dois segredos do backup no GitHub, como explica o [backup.md](backup.md), e rode o workflow uma vez à mão para conferir.
