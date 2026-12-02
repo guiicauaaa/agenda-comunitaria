@@ -10,11 +10,12 @@ import { UsuarioRepositoryFake } from "./fakes/UsuarioRepositoryFake";
 
 describe("autenticar e exigirPerfil", () => {
   let app: express.Express;
+  let repositorio: UsuarioRepositoryFake;
   let tokenDoAdmin: string;
   let tokenDoOperador: string;
 
   beforeEach(async () => {
-    const repositorio = new UsuarioRepositoryFake();
+    repositorio = new UsuarioRepositoryFake();
     const auth = new AuthService(repositorio, "segredo-de-teste-com-mais-de-32-caracteres");
     const usuarios = new UsuarioService(repositorio);
 
@@ -59,6 +60,17 @@ describe("autenticar e exigirPerfil", () => {
 
     expect(resposta.status).toBe(200);
     expect(resposta.body).toEqual({ id: 2, perfil: "OPERADOR" });
+  });
+
+  it("barra quem foi desativado depois de entrar", async () => {
+    await repositorio.atualizar(2, { ativo: false });
+
+    const resposta = await request(app)
+      .get("/equipe")
+      .set("Authorization", `Bearer ${tokenDoOperador}`);
+
+    expect(resposta.status).toBe(401);
+    expect(resposta.body).toEqual({ erro: "Faça login para continuar." });
   });
 
   it("barra o operador em rota de administrador", async () => {

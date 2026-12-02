@@ -34,7 +34,7 @@ describe("AuthService", () => {
       ativo: true,
       senhaProvisoria: true,
     });
-    expect(auth.validarToken(token)).toEqual({ id: 1, perfil: "ADMIN" });
+    expect(await auth.validarToken(token)).toEqual({ id: 1, perfil: "ADMIN" });
   });
 
   it("responde a mesma mensagem para e-mail desconhecido, senha errada e usuário inativo", async () => {
@@ -51,8 +51,24 @@ describe("AuthService", () => {
     const outro = new AuthService(repositorio, "outra-chave-com-mais-de-32-caracteres-aqui");
     const { token } = await outro.entrar("ana@exemplo.com", "senha-da-ana");
 
-    expect(() => auth.validarToken(token)).toThrow(NaoAutenticadoErro);
-    expect(() => auth.validarToken("isto-nao-e-um-token")).toThrow(NaoAutenticadoErro);
+    await expect(auth.validarToken(token)).rejects.toThrow(NaoAutenticadoErro);
+    await expect(auth.validarToken("isto-nao-e-um-token")).rejects.toThrow(NaoAutenticadoErro);
+  });
+
+  it("o token de quem foi desativado deixa de valer na hora", async () => {
+    const { token } = await auth.entrar("ana@exemplo.com", "senha-da-ana");
+
+    await repositorio.atualizar(1, { ativo: false });
+
+    await expect(auth.validarToken(token)).rejects.toThrow("Faça login para continuar.");
+  });
+
+  it("a sessão usa o perfil do cadastro, não o que estava no token", async () => {
+    const { token } = await auth.entrar("ana@exemplo.com", "senha-da-ana");
+
+    await repositorio.atualizar(1, { perfil: "OPERADOR" });
+
+    expect(await auth.validarToken(token)).toEqual({ id: 1, perfil: "OPERADOR" });
   });
 
   it("a troca de senha exige a senha atual e tira a marca de provisória", async () => {

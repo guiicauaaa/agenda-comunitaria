@@ -26,13 +26,16 @@ export class AuthService {
     return { token, usuario: semSenha(usuario) };
   }
 
-  validarToken(token: string): Sessao {
-    try {
-      const dados = jwt.verify(token, this.segredo) as Sessao;
-      return { id: dados.id, perfil: dados.perfil };
-    } catch {
+  async validarToken(token: string): Promise<Sessao> {
+    const { id } = this.lerToken(token);
+
+    // o cadastro vale mais que o token: quem foi desativado ou mudou de perfil
+    // não espera o token vencer
+    const usuario = await this.usuarios.buscarPorId(id);
+    if (!usuario || !usuario.ativo) {
       throw new NaoAutenticadoErro("Faça login para continuar.");
     }
+    return { id: usuario.id, perfil: usuario.perfil };
   }
 
   async trocarSenha(usuarioId: number, senhaAtual: string, novaSenha: string): Promise<void> {
@@ -51,5 +54,13 @@ export class AuthService {
       senhaHash: await gerarHash(novaSenha),
       senhaProvisoria: false,
     });
+  }
+
+  private lerToken(token: string): Sessao {
+    try {
+      return jwt.verify(token, this.segredo) as Sessao;
+    } catch {
+      throw new NaoAutenticadoErro("Faça login para continuar.");
+    }
   }
 }
