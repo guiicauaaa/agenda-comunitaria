@@ -1,0 +1,50 @@
+# sobe o sistema inteiro num computador: banco, API e site.
+# copie o .env.example da raiz para .env, troque as senhas e rode: docker compose up -d --build
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agenda
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: agenda_comunitaria
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agenda -d agenda_comunitaria"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://agenda:${POSTGRES_PASSWORD}@db:5432/agenda_comunitaria?schema=public
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      WEB_URL: ${WEB_URL:-http://localhost:8080}
+      PORT: 3333
+      ADMIN_NOME: ${ADMIN_NOME:-Administrador}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@exemplo.com}
+      ADMIN_SENHA: ${ADMIN_SENHA:-}
+      SEED_DEMO: ${SEED_DEMO:-false}
+    ports:
+      - "${PORTA_API:-3000}:3333"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+    restart: unless-stopped
+    ports:
+      - "${PORTA_WEB:-8080}:80"
+    depends_on:
+      - api
+
+volumes:
+  dados:
