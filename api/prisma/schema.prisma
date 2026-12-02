@@ -7,6 +7,23 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Perfil {
+  ADMIN
+  OPERADOR
+}
+
+model Usuario {
+  id              Int      @id @default(autoincrement())
+  nome            String
+  email           String   @unique
+  senhaHash       String
+  perfil          Perfil   @default(OPERADOR)
+  ativo           Boolean  @default(true)
+  // nasce verdadeira e só sai quando a própria pessoa troca a senha
+  senhaProvisoria Boolean  @default(true)
+  criadoEm        DateTime @default(now())
+}
+
 // sempre uma linha só, com id 1
 model Organizacao {
   id        Int    @id @default(1)
