@@ -1,4 +1,12 @@
-import type { Categoria, Organizacao } from "../domain/tipos";
+import type { Categoria, NovoUsuario, Organizacao, Usuario } from "../domain/tipos";
+
+export interface IUsuarioRepository {
+  listar(): Promise<Usuario[]>; // ordem de nome
+  buscarPorId(id: number): Promise<Usuario | null>;
+  buscarPorEmail(email: string): Promise<Usuario | null>;
+  criar(dados: NovoUsuario): Promise<Usuario>;
+  atualizar(id: number, dados: Partial<NovoUsuario>): Promise<Usuario>;
+}
 
 export interface ICategoriaRepository {
   listar(): Promise<Categoria[]>; // ordem de nome
