@@ -1,0 +1,22 @@
+# descreve a API para a Render (New > Blueprint). o banco fica no Neon e o site na Vercel.
+# o passo a passo está em docs/publicacao.md
+
+services:
+  - type: web
+    name: agenda-comunitaria-api
+    runtime: node
+    plan: free
+    rootDir: api
+    buildCommand: npm ci
+    startCommand: npx prisma migrate deploy && npm start
+    healthCheckPath: /saude
+    envVars:
+      # endereço de conexão do banco no Neon. a Render pede o valor ao criar o serviço
+      - key: DATABASE_URL
+        sync: false
+      # a Render sorteia um valor
+      - key: JWT_SECRET
+        generateValue: true
+      # endereço do site na Vercel, sem barra no fim
+      - key: WEB_URL
+        sync: false
