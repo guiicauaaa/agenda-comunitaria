@@ -5,7 +5,7 @@ Sistema web para uma organização da comunidade divulgar oficinas e eventos, re
 Projeto de extensão da disciplina Programação Orientada a Objetos III (Engenharia de Software, UNIFAN, 5º período), dentro da proposta "Web para a Comunidade: aplicações web em TypeScript para organizações locais".
 
 - Organização parceira: Coletivo Cultural Pé de Buriti, de Aparecida de Goiânia (GO)
-- Endereço publicado: [PREENCHER: endereço do site]
+- Endereço publicado: https://agenda-comunitaria.vercel.app
 - Manual do usuário: [docs/manual-do-usuario.md](docs/manual-do-usuario.md)
 
 ![Agenda pública no computador](docs/imagens/agenda-computador.png)
