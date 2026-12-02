@@ -115,8 +115,15 @@ export function Inscricoes() {
   }
 
   async function copiarLink() {
-    await navigator.clipboard.writeText(`${window.location.origin}/atividades/${id}`);
-    setAviso({ texto: "Link copiado." });
+    const link = `${window.location.origin}/atividades/${id}`;
+    setFalha(null);
+    try {
+      await navigator.clipboard.writeText(link);
+      setAviso({ texto: "Link copiado." });
+    } catch {
+      // fora de https o navegador não deixa copiar: o link aparece para ser copiado à mão
+      setAviso({ texto: `Link da atividade: ${link}` });
+    }
   }
 
   // o erro desta ação aparece dentro do próprio formulário
@@ -127,7 +134,7 @@ export function Inscricoes() {
       texto:
         inscricao.status === "ESPERA"
           ? `Sem vaga. ${inscricao.nome} entrou na lista de espera.`
-          : `${inscricao.nome} foi inscrita.`,
+          : `Inscrição de ${inscricao.nome} confirmada.`,
     });
     recarregar();
   }
@@ -208,7 +215,7 @@ export function Inscricoes() {
             Editar
           </Link>
         )}
-        {admin && publicada && (
+        {publicada && (
           <button type="button" className="btn btn-outline-secondary" onClick={copiarLink}>
             Copiar link de divulgação
           </button>
