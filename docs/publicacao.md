@@ -88,6 +88,8 @@ Isso acontece uma vez só, enquanto não existe nenhuma atividade cadastrada. N�
 - O Neon também suspende o banco parado e religa sozinho na primeira consulta.
 - Cada push na branch `main` publica de novo: a Render refaz a API e a Vercel refaz o site.
 
+Este caminho foi testado em 02/12/2026, do começo ao fim: o projeto no Neon com PostgreSQL 17, a API criada pelo Blueprint na Render e o site importado na Vercel. No primeiro deploy a API aplicou as quatro migrations e o seed criou o administrador. A agenda abriu pelo endereço publicado, a API liberou as chamadas do navegador só para o endereço do site e as rotas da equipe recusaram quem não tinha feito login.
+
 ## Caminho 2: Docker num computador
 
 Serve para a organização que prefere deixar o sistema num computador próprio. É preciso ter o Docker Desktop (Windows ou Mac) ou o Docker Engine com o plugin compose (Linux).
