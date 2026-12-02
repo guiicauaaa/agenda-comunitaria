@@ -1,8 +1,12 @@
-import "dotenv/config";
-import { app } from "./app";
+import { criarApp } from "./app";
+import { lerConfig } from "./config";
+import { montarContainer } from "./container";
+import { criarPrisma } from "./prisma";
 
-const porta = Number(process.env.PORT) || 3333;
+const config = lerConfig();
+const prisma = criarPrisma(config.databaseUrl);
+const app = criarApp(montarContainer(prisma), config.webUrl);
 
-app.listen(porta, () => {
-  console.log(`API no ar na porta ${porta}`);
+app.listen(config.porta, () => {
+  console.log(`API no ar na porta ${config.porta}`);
 });
