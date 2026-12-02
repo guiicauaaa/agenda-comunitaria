@@ -81,5 +81,6 @@ Os comandos deste guia foram testados em 02/12/2026, com dados fictícios.
 |---|---|---|
 | Publicado | Cópia com `pg_dump`, cifra com `gpg`, tentativa de abrir com a senha errada, decifra com a senha certa e restauração num banco vazio. Depois, uma segunda restauração por cima da primeira | A senha errada foi recusada. As contagens ficaram iguais às do banco de origem nas duas restaurações: 12 atividades, 21 encontros, 104 inscrições, 50 presenças, 3 usuários e 6 categorias |
 | Docker | Cópia, exclusão de todas as inscrições e presenças para simular a perda, e restauração | As 103 inscrições e as 48 presenças voltaram, e a API subiu de novo sem migration pendente |
+| GitHub | Primeira execução do workflow, com o sistema já publicado. O artefato foi baixado, aberto com a senha errada e com a certa, e restaurado num banco vazio | A execução terminou sem erro. A senha errada foi recusada. As contagens ficaram iguais às do banco publicado: 11 atividades, 19 encontros, 103 inscrições, 48 presenças, 2 usuários e 6 categorias |
 
-O teste do cenário publicado usou o banco de desenvolvimento, com os mesmos comandos do workflow. A primeira execução do workflow no GitHub fica registrada na aba **Actions**.
+O teste do cenário publicado usou o banco de desenvolvimento, com os mesmos comandos do workflow. O teste do GitHub usou a cópia feita pelo próprio workflow, a partir do banco que está no ar.
