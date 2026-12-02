@@ -19,7 +19,7 @@ O banco fica no Neon porque o PostgreSQL gratuito da Render é apagado depois de
 
 ### 1. Banco no Neon
 
-1. Crie a conta em neon.com e um projeto com PostgreSQL 17.
+1. Crie a conta em neon.com e um projeto com PostgreSQL 17, na região **AWS US East 1 (N. Virginia)**. É a região mais perto de onde a API fica.
 2. Na tela do projeto, clique em **Connect**, desligue a opção **Connection pooling** e copie o endereço. Ele começa com `postgresql://` e o nome do servidor não tem `-pooler`.
 
 Esse endereço tem a senha do banco. Ele não vai para o repositório nem para mensagem de WhatsApp.
@@ -38,6 +38,8 @@ Esse endereço tem a senha do banco. Ele não vai para o repositório nem para m
 | `ADMIN_SENHA` | Senha provisória, com 8 caracteres ou mais |
 
 O `JWT_SECRET` não aparece na lista porque a própria Render sorteia.
+
+A região também já vem escolhida no `render.yaml`: Virgínia, a mais perto do Brasil entre as gratuitas. Ela não pode ser trocada depois que o serviço é criado.
 
 3. Espere o primeiro deploy terminar. O endereço da API aparece no alto da página do serviço, parecido com `https://agenda-comunitaria-api.onrender.com`.
 4. Abra esse endereço com `/saude` no fim. A resposta esperada é `{"ok":true}`.
