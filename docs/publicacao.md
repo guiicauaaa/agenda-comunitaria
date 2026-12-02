@@ -19,7 +19,7 @@ O banco fica no Neon porque o PostgreSQL gratuito da Render é apagado depois de
 
 ### 1. Banco no Neon
 
-1. Crie a conta em neon.com e um projeto com PostgreSQL 17, na região **AWS US East 1 (N. Virginia)**. É a região mais perto de onde a API fica.
+1. Crie a conta em neon.com e um projeto com PostgreSQL 17, na região **AWS US East 1 (N. Virginia)**. É a região mais perto de onde a API fica. O Neon sugere uma versão mais nova do PostgreSQL: troque para a 17, que é a mesma do `pg_dump` usado no backup.
 2. Na tela do projeto, clique em **Connect**, desligue a opção **Connection pooling** e copie o endereço. Ele começa com `postgresql://` e o nome do servidor não tem `-pooler`.
 
 Esse endereço tem a senha do banco. Ele não vai para o repositório nem para mensagem de WhatsApp.
@@ -27,7 +27,7 @@ Esse endereço tem a senha do banco. Ele não vai para o repositório nem para m
 ### 2. API na Render
 
 1. Crie a conta em render.com e ligue a conta ao GitHub.
-2. Clique em **New > Blueprint** e escolha este repositório. A Render lê o `render.yaml` e pede os valores abaixo.
+2. Clique em **New > Blueprint** e escolha este repositório. Em **Blueprint Name**, dê um nome qualquer ao conjunto e deixe os outros dois campos como estão. A Render lê o `render.yaml` e pede os valores abaixo.
 
 | Variável | Valor |
 |---|---|
