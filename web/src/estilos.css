@@ -1,0 +1,104 @@
+/* troca o azul padrão do Bootstrap pelo verde do projeto */
+:root {
+  --verde: #1f6f5c;
+  --verde-escuro: #17574a;
+  --verde-mais-escuro: #124438;
+  --verde-claro: #e8f3f0;
+
+  --bs-primary: var(--verde);
+  --bs-primary-rgb: 31, 111, 92;
+  --bs-primary-bg-subtle: var(--verde-claro);
+  --bs-primary-border-subtle: #b9d9d1;
+  --bs-primary-text-emphasis: var(--verde-mais-escuro);
+  --bs-link-color: var(--verde);
+  --bs-link-color-rgb: 31, 111, 92;
+  --bs-link-hover-color: var(--verde-escuro);
+  --bs-link-hover-color-rgb: 23, 87, 74;
+  --bs-focus-ring-color: rgba(31, 111, 92, 0.25);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--verde);
+  --bs-btn-border-color: var(--verde);
+  --bs-btn-hover-bg: var(--verde-escuro);
+  --bs-btn-hover-border-color: var(--verde-escuro);
+  --bs-btn-active-bg: var(--verde-mais-escuro);
+  --bs-btn-active-border-color: var(--verde-mais-escuro);
+  --bs-btn-disabled-bg: var(--verde);
+  --bs-btn-disabled-border-color: var(--verde);
+  --bs-btn-focus-shadow-rgb: 31, 111, 92;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--verde);
+  --bs-btn-border-color: var(--verde);
+  --bs-btn-hover-bg: var(--verde);
+  --bs-btn-hover-border-color: var(--verde);
+  --bs-btn-active-bg: var(--verde-escuro);
+  --bs-btn-active-border-color: var(--verde-escuro);
+  --bs-btn-disabled-color: var(--verde);
+  --bs-btn-disabled-border-color: var(--verde);
+  --bs-btn-focus-shadow-rgb: 31, 111, 92;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #8fbfb3;
+  box-shadow: 0 0 0 0.25rem rgba(31, 111, 92, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--verde);
+  border-color: var(--verde);
+}
+
+/* com menos de 16 px o iPhone dá zoom ao focar o campo */
+.form-control,
+.form-select {
+  font-size: 1rem;
+}
+
+/* altura mínima de toque no celular, igual em botões, links com cara de botão e campos */
+.btn,
+.form-control,
+.form-select,
+.list-group-item-action {
+  min-height: 44px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+textarea.form-control {
+  min-height: 6rem;
+}
+
+.btn-sm {
+  min-height: 36px;
+}
+
+/* a descrição da atividade é texto puro: as quebras de linha digitadas aparecem na página */
+.descricao {
+  white-space: pre-line;
+}
+
+.cartao-atividade:hover,
+.cartao-atividade:focus-visible {
+  border-color: var(--verde);
+}
+
+/* na chamada o botão ocupa a largura toda no celular, para acertar o toque com o polegar */
+.botao-de-presenca {
+  min-width: 11rem;
+}
+
+/* botão ao lado de campos com rótulo: desce a altura do rótulo para alinhar com eles */
+@media (min-width: 768px) {
+  .alinhado-ao-campo {
+    padding-top: 2rem;
+  }
+}
