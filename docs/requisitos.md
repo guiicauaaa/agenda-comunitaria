@@ -6,7 +6,7 @@ O tema é um dos exemplos do enunciado do projeto de extensão: agenda de evento
 
 A primeira versão desta lista saiu do tema. Os ajustes pedidos pela organização parceira ficam registrados na última seção.
 
-Organização parceira: [PREENCHER: nome da organização, o que ela faz e quem respondeu às perguntas]
+Organização parceira: Coletivo Cultural Pé de Buriti, de Aparecida de Goiânia (GO). Oferece oficinas e eventos gratuitos para a comunidade.
 
 ## Quem usa o sistema
 
