@@ -74,6 +74,14 @@ Se o único administrador perder a senha, troque na Render o `ADMIN_EMAIL` por o
 
 Cadastre os dois segredos do backup no GitHub, como explica o [backup.md](backup.md), e rode o workflow uma vez à mão para conferir.
 
+### Dados de exemplo, para apresentar o sistema
+
+Para mostrar o sistema com atividades e inscrições fictícias, crie mais uma variável na Render. Abra o serviço, entre em **Environment**, no menu da esquerda, clique em **Add variable**, escreva `SEED_DEMO` com o valor `true` e salve com **Save, rebuild, and deploy**.
+
+Na subida seguinte o seed cria as categorias, as atividades, as inscrições e um segundo usuário, `operador@exemplo.com`, com a mesma senha do administrador. As duas contas entram sem a troca de senha do primeiro acesso, e o nome da organização passa a ser "Coletivo Cultural Exemplo".
+
+Isso acontece uma vez só, enquanto não existe nenhuma atividade cadastrada. Não use numa instalação que já está em uso pela organização.
+
 ### O que esperar do plano gratuito
 
 - A Render desliga a API depois de 15 minutos sem acesso. A primeira visita depois disso espera cerca de um minuto, e o site mostra o aviso "O servidor está acordando". Antes de uma atividade, vale abrir o painel alguns minutos antes.
