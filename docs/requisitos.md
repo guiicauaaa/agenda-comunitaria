@@ -4,7 +4,7 @@
 
 O tema é um dos exemplos do enunciado do projeto de extensão: agenda de eventos e oficinas com inscrição online e controle de presença, para um coletivo cultural ou projeto social.
 
-A primeira versão desta lista saiu do tema. Os ajustes pedidos pela organização parceira ficam registrados na última seção.
+A primeira versão desta lista saiu do tema. Os ajustes feitos depois dos testes ficam registrados na última seção.
 
 Organização parceira: Coletivo Cultural Pé de Buriti, de Aparecida de Goiânia (GO). Oferece oficinas e eventos gratuitos para a comunidade.
 
@@ -143,6 +143,12 @@ O administrador faz tudo o que o operador faz.
 - Recuperação de senha por e-mail. Quem esquece a senha pede outra provisória ao administrador.
 - Fotos e arquivos nas atividades.
 
-## Ajustes pedidos pelo parceiro
+## Ajustes depois dos testes
 
-[PREENCHER: o que a organização pediu para mudar depois de ver o sistema, com a data de cada conversa. Se nada mudou, registrar isso]
+Mudanças feitas em 02/12/2026, depois de conferir as telas em tamanho de celular e de computador:
+
+- O usuário desativado perde o acesso na hora. Antes, quem já estava dentro continuava até o token vencer.
+- O botão de copiar o link de divulgação (HU12) aparece também para o operador.
+- Quando o navegador não deixa copiar, o painel mostra o link, e a página da inscrição avisa para copiar o endereço da barra.
+- As opções de tipo de atividade e de perfil ficaram só com o nome. A explicação foi para baixo do campo, para caber no celular.
+- O relatório de participação inclui a oficina que começou antes do período escolhido e ainda acontece dentro dele.
