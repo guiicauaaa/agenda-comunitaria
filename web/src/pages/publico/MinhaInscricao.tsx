@@ -36,8 +36,13 @@ export function MinhaInscricao() {
   const { atividade } = inscricao;
 
   async function copiarEndereco() {
-    await navigator.clipboard.writeText(endereco);
-    setAviso("Endereço copiado.");
+    try {
+      await navigator.clipboard.writeText(endereco);
+      setAviso("Endereço copiado.");
+    } catch {
+      // fora de https o navegador não deixa copiar
+      setAviso("Não deu para copiar. Copie o endereço que está na barra do navegador.");
+    }
   }
 
   async function cancelar() {
