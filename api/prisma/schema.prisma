@@ -12,6 +12,28 @@ enum Perfil {
   OPERADOR
 }
 
+enum TipoAtividade {
+  OFICINA
+  EVENTO
+}
+
+enum StatusAtividade {
+  RASCUNHO
+  PUBLICADA
+  CANCELADA
+}
+
+enum StatusInscricao {
+  CONFIRMADA
+  ESPERA
+  CANCELADA
+}
+
+enum OrigemInscricao {
+  SITE
+  EQUIPE
+}
+
 model Usuario {
   id              Int      @id @default(autoincrement())
   nome            String
@@ -35,6 +57,73 @@ model Organizacao {
 }
 
 model Categoria {
-  id   Int    @id @default(autoincrement())
-  nome String @unique
+  id         Int         @id @default(autoincrement())
+  nome       String      @unique
+  atividades Atividade[]
+}
+
+model Atividade {
+  id          Int             @id @default(autoincrement())
+  tipo        TipoAtividade
+  titulo      String
+  // título em minúsculas e sem acento, para a busca
+  tituloBusca String
+  descricao   String
+  local       String
+  // cópia do início do primeiro encontro e do fim do último, gravada ao salvar.
+  // com ela a agenda ordena e sabe o que já terminou sem consultar os encontros
+  inicio      DateTime
+  fim         DateTime
+  // nulo no evento, obrigatório na oficina
+  vagas       Int?
+  status      StatusAtividade @default(RASCUNHO)
+  criadaEm    DateTime        @default(now())
+  categorias  Categoria[]
+  encontros   Encontro[]
+  inscricoes  Inscricao[]
+
+  @@index([status, inicio])
+}
+
+// o evento tem um encontro só. a oficina tem um para cada dia de aula
+model Encontro {
+  id          Int        @id @default(autoincrement())
+  atividadeId Int
+  inicio      DateTime
+  fim         DateTime
+  atividade   Atividade  @relation(fields: [atividadeId], references: [id], onDelete: Cascade)
+  presencas   Presenca[]
+
+  @@index([atividadeId, inicio])
+}
+
+model Inscricao {
+  id          Int             @id @default(autoincrement())
+  // código que a pessoa recebe para consultar e cancelar sem login
+  codigo      String          @unique
+  atividadeId Int
+  nome        String
+  // nome em minúsculas e sem acento, para a busca e para a inscrição repetida
+  nomeBusca   String
+  telefone    String
+  status      StatusInscricao
+  origem      OrigemInscricao
+  criadaEm    DateTime        @default(now())
+  promovidaEm DateTime?
+  atividade   Atividade       @relation(fields: [atividadeId], references: [id], onDelete: Restrict)
+  presencas   Presenca[]
+
+  @@index([atividadeId, status])
+}
+
+// uma linha para cada pessoa presente em cada encontro
+model Presenca {
+  inscricaoId  Int
+  encontroId   Int
+  registradaEm DateTime  @default(now())
+  inscricao    Inscricao @relation(fields: [inscricaoId], references: [id], onDelete: Cascade)
+  encontro     Encontro  @relation(fields: [encontroId], references: [id], onDelete: Restrict)
+
+  @@id([inscricaoId, encontroId])
+  @@index([encontroId])
 }
