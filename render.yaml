@@ -8,7 +8,9 @@ services:
     plan: free
     rootDir: api
     buildCommand: npm ci
-    startCommand: npx prisma migrate deploy && npm start
+    # o plano gratuito não tem terminal, então as migrations e o seed rodam a cada subida.
+    # o seed só cria o que falta: a linha da organização e o primeiro administrador
+    startCommand: npx prisma migrate deploy && npx prisma db seed && npm start
     healthCheckPath: /saude
     envVars:
       # endereço de conexão do banco no Neon. a Render pede o valor ao criar o serviço
@@ -19,4 +21,11 @@ services:
         generateValue: true
       # endereço do site na Vercel, sem barra no fim
       - key: WEB_URL
+        sync: false
+      # primeiro administrador. a senha é provisória: o sistema obriga a troca no primeiro acesso
+      - key: ADMIN_NOME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_SENHA
         sync: false
