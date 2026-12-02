@@ -1,0 +1,70 @@
+/* troca o azul padrão do Bootstrap pelo verde do projeto */
+:root {
+  --verde: #1f6f5c;
+  --verde-escuro: #17574a;
+  --verde-mais-escuro: #124438;
+  --verde-claro: #e8f3f0;
+
+  --bs-primary: var(--verde);
+  --bs-primary-rgb: 31, 111, 92;
+  --bs-primary-bg-subtle: var(--verde-claro);
+  --bs-primary-border-subtle: #b9d9d1;
+  --bs-primary-text-emphasis: var(--verde-mais-escuro);
+  --bs-link-color: var(--verde);
+  --bs-link-color-rgb: 31, 111, 92;
+  --bs-link-hover-color: var(--verde-escuro);
+  --bs-link-hover-color-rgb: 23, 87, 74;
+  --bs-focus-ring-color: rgba(31, 111, 92, 0.25);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--verde);
+  --bs-btn-border-color: var(--verde);
+  --bs-btn-hover-bg: var(--verde-escuro);
+  --bs-btn-hover-border-color: var(--verde-escuro);
+  --bs-btn-active-bg: var(--verde-mais-escuro);
+  --bs-btn-active-border-color: var(--verde-mais-escuro);
+  --bs-btn-disabled-bg: var(--verde);
+  --bs-btn-disabled-border-color: var(--verde);
+  --bs-btn-focus-shadow-rgb: 31, 111, 92;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--verde);
+  --bs-btn-border-color: var(--verde);
+  --bs-btn-hover-bg: var(--verde);
+  --bs-btn-hover-border-color: var(--verde);
+  --bs-btn-active-bg: var(--verde-escuro);
+  --bs-btn-active-border-color: var(--verde-escuro);
+  --bs-btn-disabled-color: var(--verde);
+  --bs-btn-disabled-border-color: var(--verde);
+  --bs-btn-focus-shadow-rgb: 31, 111, 92;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #8fbfb3;
+  box-shadow: 0 0 0 0.25rem rgba(31, 111, 92, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--verde);
+  border-color: var(--verde);
+}
+
+/* com menos de 16 px o iPhone dá zoom ao focar o campo */
+.form-control,
+.form-select {
+  font-size: 1rem;
+}
+
+/* altura mínima de toque no celular */
+.btn,
+.list-group-item-action {
+  min-height: 44px;
+}
+
+.btn-sm {
+  min-height: 36px;
+}
