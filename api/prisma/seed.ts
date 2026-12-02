@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { criarPrisma } from "../src/prisma";
 import { gerarHash } from "../src/util/senha";
+import { criarDemonstracao } from "./demonstracao";
 
 const prisma = criarPrisma(process.env.DATABASE_URL ?? "");
 
@@ -31,6 +32,11 @@ async function main() {
     create: { nome: "Minha organização" },
   });
   await criarAdministrador();
+
+  // em produção o seed roda sem SEED_DEMO e cria só a organização e o administrador
+  if (process.env.SEED_DEMO === "true") {
+    await criarDemonstracao(prisma);
+  }
 }
 
 main().finally(() => prisma.$disconnect());
