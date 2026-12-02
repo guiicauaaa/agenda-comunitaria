@@ -1,23 +1,13 @@
 import type { Organizacao } from "../../api/tipos";
-import { Alerta } from "../../components/Alerta";
 import { Carregando } from "../../components/Carregando";
+import { ErroDeBusca } from "../../components/ErroDeBusca";
 import { useDados } from "../../hooks/useDados";
 import { formatarTelefone } from "../../util/formato";
 
 export function Privacidade() {
   const { dados: organizacao, erro, recarregar } = useDados<Organizacao>("/publico/organizacao");
 
-  if (erro) {
-    return (
-      <Alerta tipo="danger">
-        {erro}{" "}
-        <button type="button" className="btn btn-sm btn-outline-danger ms-2" onClick={recarregar}>
-          Tentar de novo
-        </button>
-      </Alerta>
-    );
-  }
-
+  if (erro) return <ErroDeBusca mensagem={erro} aoTentarDeNovo={recarregar} />;
   if (!organizacao) return <Carregando />;
 
   const contato = organizacao.telefone
