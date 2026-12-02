@@ -76,6 +76,6 @@ A pessoa não cria conta. O endereço da página da inscrição é o comprovante
 - Cores com significado fixo: verde para confirmado e presente, amarelo para lista de espera, vermelho para cancelado e para ação que apaga, cinza para rascunho.
 - Nenhuma tela tem rolagem para o lado no celular.
 
-## Validação com o parceiro
+## Conferência das telas prontas
 
-[PREENCHER: data em que o protótipo ou a primeira versão do sistema foi mostrado à organização, quem viu e o que pediu para mudar]
+As telas prontas foram conferidas em 360 px de largura e no computador. O que mudou depois dessa conferência está no fim dos [requisitos](requisitos.md#ajustes-depois-dos-testes).
