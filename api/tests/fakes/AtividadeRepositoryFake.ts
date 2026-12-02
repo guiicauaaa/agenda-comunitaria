@@ -51,7 +51,7 @@ export class AtividadeRepositoryFake implements IAtividadeRepository {
   async listarDoPeriodo(de: Date, ate: Date): Promise<Atividade[]> {
     return this.registros
       .filter(({ dados }) => dados.status !== "RASCUNHO")
-      .filter(({ dados }) => dados.inicio >= de && dados.inicio <= ate)
+      .filter(({ dados }) => dados.inicio <= ate && dados.fim >= de)
       .sort((a, b) => a.dados.inicio.getTime() - b.dados.inicio.getTime())
       .map(montar);
   }

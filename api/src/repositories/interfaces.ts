@@ -47,7 +47,8 @@ export type FiltroAtividades = {
 
 export interface IAtividadeRepository {
   listar(filtro: FiltroAtividades): Promise<Paginado<Atividade>>;
-  // inicio entre de e ate, sem rascunho, ordem de inicio
+  // atividades que acontecem entre de e ate, mesmo que tenham começado antes.
+  // sem rascunho, em ordem de inicio
   listarDoPeriodo(de: Date, ate: Date): Promise<Atividade[]>;
   buscarPorId(id: number): Promise<Atividade | null>;
   // trava a linha até o fim da transação
