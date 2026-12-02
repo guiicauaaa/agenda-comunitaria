@@ -4,8 +4,8 @@ Este manual é para a equipe da organização que usa a Agenda Comunitária. Ele
 
 As telas das figuras usam dados de exemplo. Nenhum nome ou telefone é de pessoa real.
 
-- Endereço do site: [PREENCHER: endereço publicado]
-- Quem procurar em caso de dúvida: [PREENCHER: nome e telefone de quem dá suporte]
+- Endereço do site: https://agenda-comunitaria.vercel.app
+- Quem procurar em caso de dúvida: Guilherme Cauã Oliveira da Costa, estudante responsável pelo projeto
 
 ## 1. O que o sistema faz
 
@@ -234,4 +234,4 @@ O texto completo que o público lê está no link **Aviso de privacidade**, no r
 
 **Esqueci a minha senha.** Peça uma senha provisória a um administrador.
 
-**Existe cópia de segurança?** [PREENCHER: sim, diária, feita pelo GitHub, ou a rotina combinada para o computador da organização]
+**Existe cópia de segurança?** Sim. Todo dia, de madrugada, uma cópia do banco é guardada no GitHub, cifrada com senha, e fica lá por 30 dias. Se for preciso voltar uma cópia, fale com quem dá suporte ao sistema.
