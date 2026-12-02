@@ -6,6 +6,8 @@ services:
     name: agenda-comunitaria-api
     runtime: node
     plan: free
+    # a região gratuita mais perto do Brasil. não dá para trocar depois que o serviço é criado
+    region: virginia
     rootDir: api
     buildCommand: npm ci
     # o plano gratuito não tem terminal, então as migrations e o seed rodam a cada subida.
