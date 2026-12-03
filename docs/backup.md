@@ -6,11 +6,13 @@ O banco guarda os nomes e os telefones de quem se inscreveu. Se ele se perder, a
 
 ### Como funciona
 
-O arquivo `.github/workflows/backup.yml` roda no GitHub todo dia às 3h da manhã, no horário de Brasília. Ele:
+O arquivo `.github/workflows/backup.yml` roda no GitHub todo dia às 3h17 da manhã, no horário de Brasília. Ele:
 
 1. copia o banco inteiro com o `pg_dump`;
 2. cifra o arquivo com uma senha (`gpg`, AES-256);
 3. guarda o arquivo cifrado por 30 dias, como artefato da execução.
+
+O minuto quebrado é de propósito: na virada da hora o GitHub Actions fica mais carregado e pode atrasar ou descartar execuções agendadas.
 
 A cópia sai cifrada porque o artefato de um repositório público pode ser baixado por qualquer conta do GitHub.
 

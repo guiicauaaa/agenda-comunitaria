@@ -5,7 +5,8 @@ name: Backup do banco
 
 on:
   schedule:
-    - cron: "0 6 * * *" # 03:00 em Brasília
+    # 03:17 em Brasília. fora da virada da hora, quando o GitHub mais atrasa ou descarta execuções agendadas
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 jobs:
